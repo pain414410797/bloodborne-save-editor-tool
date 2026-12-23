@@ -1,15 +1,16 @@
 import React from 'react';
+import { tr } from './zh-dict.js';
 import {readGestures,setGesture} from './gestures.js';
 
 export default function GestureResearch({editor,act,revision}) {
   let entries, error;
   try { entries=readGestures(editor); } catch(e) { error=e.message; }
-  return <section className="panel quest-research"><div className="panel-heading"><div><h3>Gestures</h3></div></div>
-    <p>Choose which gestures this character has learned. For gestures taught through events, the corresponding teaching flag is also updated; changing it may affect whether the gesture can be taught again.</p>
+  return <section className="panel quest-research"><div className="panel-heading"><div><h3>手势</h3></div></div>
+    <p>选择此角色已学会的手势。对于通过事件教授的手势，对应的教学标记也会一并更新；修改它可能影响该手势能否再次被教授。</p>
     {error?<p role="alert">{error}</p>:<>
-      <p>{entries.filter(g=>g.owned).length} of {entries.length} learned.</p>
-      {entries.map(g=><label key={g.id} className="quest-flag"><input type="checkbox" checked={g.owned} onChange={event=>act(`Set ${g.name} gesture`,()=>setGesture(editor,g.id,event.target.checked))}/><span><strong>{g.name}</strong><small>Gesture ID {g.id}{g.teachFlag!==null?` · teaching flag ${g.teachFlag}`:' · no teaching flag identified'}{g.taught!==null&&g.taught!==g.owned?' · teaching flag differs from learned state':''}</small></span></label>)}
+      <p>已学会 {entries.filter(g=>g.owned).length} / {entries.length} 个手势。</p>
+      {entries.map(g=><label key={g.id} className="quest-flag"><input type="checkbox" checked={g.owned} onChange={event=>act(`设置手势 ${tr(g.name)}`,()=>setGesture(editor,g.id,event.target.checked))}/><span><strong>{tr(g.name)}</strong><small>手势 ID {g.id}{g.teachFlag!==null?` · 教学标记 ${g.teachFlag}`:' · 未识别教学标记'}{g.taught!==null&&g.taught!==g.owned?' · 教学标记与已学状态不一致':''}</small></span></label>)}
     </>}
-    <p className="panel-note"><a href="https://www.bloodborne-wiki.com/2015/03/gestures.html" target="_blank" rel="noopener noreferrer">Gesture reference</a></p>
+    <p className="panel-note"><a href="https://www.bloodborne-wiki.com/2015/03/gestures.html" target="_blank" rel="noopener noreferrer">手势参考资料</a></p>
   </section>;
 }

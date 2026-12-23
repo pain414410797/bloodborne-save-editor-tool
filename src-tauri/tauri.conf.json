@@ -1,5 +1,5 @@
 {
-  "productName": "Bloodborne Save Editor",
+  "productName": "血源诅咒存档编辑器",
   "version": "1.2.0",
   "identifier": "com.argagaes.bloodbornesaveeditor",
   "build": {
@@ -12,7 +12,7 @@
     "withGlobalTauri": true,
     "windows": [
       {
-        "title": "Bloodborne Save Editor",
+        "title": "血源诅咒存档编辑器",
         "width": 1440,
         "height": 900,
         "minWidth": 900,
